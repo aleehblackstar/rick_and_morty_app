@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:rick_and_morty_app/pages/home/widgets/grid_card.widget.dart';
+import 'package:rick_and_morty_app/pages/home/widgets/list_card.widget.dart';
 import 'package:rick_and_morty_app/stores/character.store.dart';
 
 class HomePage extends StatefulWidget {
@@ -15,8 +17,6 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
-    // initState é chamado quando a página é criada
-    // é o lugar certo para fazer a primeira busca
     _store.getCharacters();
   }
 
@@ -30,8 +30,6 @@ class _HomePageState extends State<HomePage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
-
-              // título
               const Text(
                 "Rick and Morty",
                 style: TextStyle(
@@ -40,8 +38,6 @@ class _HomePageState extends State<HomePage> {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-
-              // subtítulo
               const Text(
                 "Procure pelo seu personagem",
                 style: TextStyle(
@@ -50,10 +46,7 @@ class _HomePageState extends State<HomePage> {
                   fontSize: 16,
                 ),
               ),
-
               const SizedBox(height: 20),
-
-              // campo de pesquisa com Key
               TextField(
                 key: const Key("Filtro"),
                 style: const TextStyle(color: Colors.black),
@@ -70,41 +63,58 @@ class _HomePageState extends State<HomePage> {
                   prefixIcon: const Icon(Icons.search, color: Colors.grey),
                 ),
               ),
-
               const SizedBox(height: 10),
-
-              // botão de alternar visualização
               Observer(
                 builder: (_) => Align(
                   alignment: Alignment.centerRight,
                   child: IconButton(
                     onPressed: _store.toggleView,
                     icon: Icon(
-                      // alterna entre os ícones obrigatórios do desafio
                       _store.isGridView ? Icons.list : Icons.grid_view,
                       color: Colors.white,
                     ),
                   ),
                 ),
               ),
-
               const SizedBox(height: 10),
 
-              // lista ou grade — vamos construir em seguida
+              // aqui é onde a mágica acontece!
               Expanded(
                 child: Observer(
                   builder: (_) {
+                    // mostra loading enquanto carrega
                     if (_store.isLoading) {
                       return const Center(
                         child: CircularProgressIndicator(color: Colors.green),
                       );
                     }
 
-                    return const Center(
-                      child: Text(
-                        "Lista virá aqui...",
-                        style: TextStyle(color: Colors.white),
-                      ),
+                    // decide qual visualização mostrar
+                    if (_store.isGridView) {
+                      return GridView.builder(
+                        key: const Key("gridView"),
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              crossAxisSpacing: 10,
+                              mainAxisSpacing: 10,
+                              childAspectRatio: 0.75,
+                            ),
+                        itemCount: _store.filteredCharacters.length,
+                        itemBuilder: (context, index) {
+                          final character = _store.filteredCharacters[index];
+                          return GridCard(character: character);
+                        },
+                      );
+                    }
+
+                    return ListView.builder(
+                      key: const Key("listView"),
+                      itemCount: _store.filteredCharacters.length,
+                      itemBuilder: (context, index) {
+                        final character = _store.filteredCharacters[index];
+                        return ListCard(character: character);
+                      },
                     );
                   },
                 ),

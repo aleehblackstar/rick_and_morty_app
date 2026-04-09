@@ -29,8 +29,8 @@ class CharacterModel {
       species: map['species'],
       gender: map['gender'],
       imageUrl: map['image'],
-      origin: map['origin'],
-      location: map['location'],
+      origin: map['origin']['name'],
+      location: map['location']['name'],
       episodeCount: (map['episode'] as List).length,
     );
   }

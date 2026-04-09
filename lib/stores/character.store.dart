@@ -38,13 +38,19 @@ abstract class _CharacterStore with Store {
     isLoading = true;
     _currentPage = 1;
 
-    final result = await _repository.getCharacters(page: _currentPage);
-    characters.clear();
-    characters.addAll(result);
-    filteredCharacters.clear();
-    filteredCharacters.addAll(result);
-
-    isLoading = false;
+    try {
+      final result = await _repository.getCharacters(page: _currentPage);
+      characters.clear();
+      characters.addAll(result);
+      filteredCharacters.clear();
+      filteredCharacters.addAll(result);
+    } catch (e) {
+      // imprime o erro no console para debugar
+      print("ERRO: $e");
+    } finally {
+      // finally sempre executa — com erro ou sem
+      isLoading = false;
+    }
   }
 
   // carrega mais personagens ao chegar no fim da lista
