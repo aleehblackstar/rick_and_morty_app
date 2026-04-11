@@ -13,11 +13,29 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final _store = CharacterStore();
+  final _scrollController = ScrollController();
 
   @override
   void initState() {
     super.initState();
     _store.getCharacters();
+
+    // detecta quando chegou ao fim da lista
+    _scrollController.addListener(() {
+      final isAtBottom =
+          _scrollController.position.pixels >=
+          _scrollController.position.maxScrollExtent - 200;
+
+      if (isAtBottom && !_store.isLoading) {
+        _store.loadMore();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   @override
@@ -77,22 +95,19 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
               const SizedBox(height: 10),
-
-              // aqui é onde a mágica acontece!
               Expanded(
                 child: Observer(
                   builder: (_) {
-                    // mostra loading enquanto carrega
                     if (_store.isLoading) {
                       return const Center(
                         child: CircularProgressIndicator(color: Colors.green),
                       );
                     }
 
-                    // decide qual visualização mostrar
                     if (_store.isGridView) {
                       return GridView.builder(
                         key: const Key("gridView"),
+                        controller: _scrollController,
                         gridDelegate:
                             const SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 2,
@@ -110,6 +125,7 @@ class _HomePageState extends State<HomePage> {
 
                     return ListView.builder(
                       key: const Key("listView"),
+                      controller: _scrollController,
                       itemCount: _store.filteredCharacters.length,
                       itemBuilder: (context, index) {
                         final character = _store.filteredCharacters[index];
