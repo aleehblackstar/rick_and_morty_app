@@ -1,17 +1,47 @@
-# rick_and_morty_app
+# 📺 Rick and Morty App (Flutter)
 
-A new Flutter project.
+Aplicativo mobile desenvolvido em Flutter como desafio final da Fase 5 do curso de formação Flutter da Growdev, integrando a API pública do Rick and Morty com gerenciamento de estado reativo utilizando MobX.
 
-## Getting Started
+## 📱 Funcionalidades
 
-This project is a starting point for a Flutter application.
+- 🔍 Busca de personagens por nome ou identificador
+- 📋 Visualização em lista ou grade (alternável)
+- 🎨 Cor de fundo dinâmica baseada na imagem do personagem
+- ♾️ Carregamento sob demanda (20 personagens por vez)
+- 📄 Tela de detalhes com informações completas do personagem
+- 🟢 Indicador de status (Alive, Dead, Unknown)
 
-A few resources to get you started if this is your first Flutter project:
+## ⚙️ Tecnologias utilizadas
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Flutter
+- Dart
+- MobX (gerenciamento de estado)
+- Dio (requisições HTTP)
+- Palette Generator (cor dinâmica)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🌐 API utilizada
+
+- [Rick and Morty API](https://rickandmortyapi.com/)
+
+## 📸 Demonstração
+
+![Screenshot](screenshots/screenshot.png)
+
+## ▶️ Como executar o projeto
+
+```bash
+# Clone o repositório
+git clone https://github.com/aleehblackstar/rick_and_morty_app.git
+
+# Acesse a pasta
+cd rick_and_morty_app
+
+# Instale as dependências
+flutter pub get
+
+# Gere os arquivos do MobX
+dart run build_runner build --delete-conflicting-outputs
+
+# Execute o projeto
+flutter run
+```
